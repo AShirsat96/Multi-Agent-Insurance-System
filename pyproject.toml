@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-insurance-system"
+version = "2.0.0"
+description = "Production-ready LangGraph multi-agent insurance support system with offline deterministic demo mode, live OpenAI support, SQLite operational data, TF-IDF/ChromaDB FAQ retrieval, and a Streamlit workbench."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.2.0",
+    "openai>=1.40.0",
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.0",
+    "streamlit>=1.36.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+]
+
+[project.optional-dependencies]
+chroma = [
+    "chromadb>=0.5.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
